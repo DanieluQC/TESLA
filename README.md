@@ -1,73 +1,27 @@
-# React + TypeScript + Vite
+# EV Operations & Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Objetivo principal del sistema
+Proporcionar una interfaz centralizada y profesional para la gestión, monitoreo y análisis de una red de estaciones de carga de vehículos eléctricos (EV). El sistema permite a los operadores visualizar el estado en tiempo real, analizar datos históricos, gestionar alertas y planificar la expansión de la red mediante recomendaciones estratégicas basadas en datos.
 
-Currently, two official plugins are available:
+## Funcionalidades
+*   **Dashboard General (Overview):** Visualización de KPIs en tiempo real (sesiones activas, carga de red, salud del sistema), gráficos de carga de red y mapa de cobertura.
+*   **Explorador de Mapa (Map Explorer):** Mapa interactivo con ubicación de estaciones, indicadores de estado (disponible, ocupado, fallo) y detalles rápidos.
+*   **Detalle de Estación:** Monitoreo en tiempo real de potencia, historial de sesiones recientes (con lógica de simulación realista y orden cronológico), y predicción de ocupación.
+*   **Operaciones en Vivo (Live Ops):** Feed de telemetría en tiempo real y panel de gestión de alertas críticas.
+*   **Analítica Histórica:** Análisis de rendimiento y perfiles de uso de las estaciones.
+*   **Planificación de Red (Planning):** Módulo de recomendaciones estratégicas para expansión de capacidad y nuevas ubicaciones, basado en datos de utilización.
+*   **Internacionalización (I18n):** Soporte completo para Español e Inglés.
+*   **Temas:** Soporte para modo Oscuro y Claro.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Arquitectura
+*   **Frontend:** React 18 con TypeScript y Vite para un desarrollo rápido y tipado seguro.
+*   **Estilos:** Tailwind CSS v4 para un diseño moderno, responsivo y mantenible (Tema "Cyber-Industrial").
+*   **Estado Global:** React Context API:
+    *   `TelemetryContext`: Gestiona el flujo de datos de las estaciones en tiempo real.
+    *   `ThemeContext`: Gestiona las preferencias de UI (Tema y Idioma).
+*   **Enrutamiento:** React Router DOM v6 para la navegación SPA.
+*   **Visualización de Datos:** 
+    *   `recharts`: Para gráficos analíticos y de series temporales.
+    *   `react-leaflet` / `leaflet`: Para la visualización geoespacial interactiva.
+*   **Iconografía:** Lucide React.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
