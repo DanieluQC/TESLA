@@ -1,4 +1,4 @@
-# EV Operations & Analytics Dashboard
+# TESLA - EV Operations & Analytics Dashboard
 
 ## Objetivo principal del sistema
 Proporcionar una interfaz centralizada y profesional para la gestión, monitoreo y análisis de una red de estaciones de carga de vehículos eléctricos (EV). El sistema permite a los operadores visualizar el estado en tiempo real, analizar datos históricos, gestionar alertas y planificar la expansión de la red mediante recomendaciones estratégicas basadas en datos.
